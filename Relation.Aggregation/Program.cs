@@ -7,10 +7,10 @@
             Auto meinAuto = new Auto();
             Cabrio meinCabrio = new Cabrio();
 
-            Auto aktuellesFahrzeug = null;
+            Auto? aktuellesFahrzeug = null;
 
             Console.WriteLine("Wollen Sie mit Cabrio oder Auto fahren (C/A)?");
-            string eingabe = Console.ReadLine();
+            string? eingabe = Console.ReadLine();
 
             if (eingabe == "A")
                 aktuellesFahrzeug = meinAuto;
