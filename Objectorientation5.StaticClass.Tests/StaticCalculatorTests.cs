@@ -1,7 +1,6 @@
 ﻿using StaticCalculator = Objectorientation5.StaticClass.Calculator;
-using Xunit;
 
-namespace Calculator.Logic.Tests
+namespace Objectorientation5.StaticClass.Tests
 {
     public class StaticCalculatorTests
     {
