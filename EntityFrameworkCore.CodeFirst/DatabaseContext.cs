@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 
 namespace Jarai.CSharp.EntityFrameworkCore.CodeFirst
 {
@@ -11,7 +12,9 @@ namespace Jarai.CSharp.EntityFrameworkCore.CodeFirst
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(_connectionString);
+            optionsBuilder.UseSqlServer(_connectionString)
+                .LogTo(sql => System.Diagnostics.Debug.WriteLine(sql))
+                .EnableSensitiveDataLogging();
         }
     }
 }
