@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>Jarai.CSharp.Pattern.Strategy</RootNamespace>
     <AssemblyName>Jarai.CSharp.Pattern.Strategy</AssemblyName>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo> 

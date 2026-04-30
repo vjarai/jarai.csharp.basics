@@ -13,7 +13,7 @@ namespace Jarai.CSharp.EntityFrameworkCore.CodeFirst
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(_connectionString)
-                .LogTo(sql => System.Diagnostics.Debug.WriteLine(sql))
+                .LogTo(sql => Debug.WriteLine(sql))
                 .EnableSensitiveDataLogging();
         }
     }
