@@ -2,7 +2,7 @@
 
 
 
-namespace Jarai.CSharp.Basics.HelloWorld
+namespace Jarai.CSharp.Basics.Variablen
 {
     internal class Program
     {

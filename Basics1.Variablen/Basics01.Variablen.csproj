@@ -3,8 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <OutputType>Exe</OutputType>
-    <RootNamespace>Jarai.CSharp.Basics.HelloWorld</RootNamespace>
-    <AssemblyName>Jarai.CSharp.Basics.HelloWorld</AssemblyName>
+    <RootNamespace>Jarai.CSharp.Basics.Variablen</RootNamespace>
+    <AssemblyName>Jarai.CSharp.Basics.Variablen</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <ItemGroup>
