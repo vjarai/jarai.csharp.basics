@@ -7,7 +7,7 @@ internal class Program
         Console.WriteLine("Taschenrechner für die vier Grundrechenarten");
         Console.WriteLine("-------------------------------------------");
 
-        string? weiter;
+        string weiter;
 
         do
         {
@@ -15,7 +15,7 @@ internal class Program
             double zahl1 = Convert.ToDouble(Console.ReadLine());
 
             Console.Write("Bitte Rechenzeichen eingeben (+, -, *, /): ");
-            string? rechenzeichen = Console.ReadLine();
+            string rechenzeichen = Console.ReadLine();
 
             Console.Write("Bitte zweite Zahl eingeben: ");
             double zahl2 = Convert.ToDouble(Console.ReadLine());
@@ -56,6 +56,6 @@ internal class Program
             weiter = Console.ReadLine();
             Console.WriteLine();
         }
-        while (weiter?.ToLower() == "j");
+        while (weiter.ToLower() == "j");
     }
 }
