@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="ReadMe\ReadMe.md" />
+    <Content Include="ReadMe\MSIL.jpg" />
+  </ItemGroup>
+
 </Project>
