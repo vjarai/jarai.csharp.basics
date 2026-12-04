@@ -17,9 +17,9 @@ namespace Jarai.CSharp.Calculator.Logic.Model
             return x / y;
         }
 
-        public double Multiply(double factor1, double factor2)
+        public double Multiply(double x, double y)
         {
-            return factor1 * factor2;
+            return x * y;
         }
 
         public double Subtract(double x, double y)
