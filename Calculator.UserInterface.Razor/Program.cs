@@ -9,7 +9,11 @@ namespace Jarai.CSharp.Calculator.UserInterface.RazorPage
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddRazorPages();
+            builder.Services.AddRazorPages().AddMvcOptions(options =>
+            {
+                options.ModelBindingMessageProvider.SetMissingBindRequiredValueAccessor(name => $"Bitte geben Sie {name} an.");
+                options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((value, name) => $"Der Wert '{value}' ist für {name} ungültig. Bitte geben Sie eine ganze Zahl ein.");
+            });
             builder.Services.AddScoped<ICalculationService, CalculationService>();
 
             var app = builder.Build();

@@ -1,43 +1,52 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Rechner";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Calculator</h1>
+<div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="card-title">Rechner</h1>
+                <p class="text-muted">Geben Sie zwei ganze Zahlen ein und wählen Sie eine Rechenoperation.</p>
 
-    <form method="post">
-        <p>
-            <label for="zahl1">Zahl 1:</label>
-            <input asp-for="Zahl1" id="zahl1" name="zahl1" required minlength="1" maxlength="8" size="10">
-        </p>
-        <p>
-            <select name="operation">
-                <option>+</option>
-                <option>-</option>
-                <option>*</option>
-                <option>/</option>
-            </select>
-        </p>
+                <form method="post">
+                    <div class="row g-3 align-items-start">
+                        <div class="col-12 col-sm-5">
+                            <label asp-for="Zahl1" class="form-label">Zahl 1</label>
+                            <input asp-for="Zahl1" type="number" step="1" min="-2147483648" max="2147483647" class="form-control" required aria-describedby="zahl1-error" />
+                            <span asp-validation-for="Zahl1" id="zahl1-error" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-sm-2">
+                            <label asp-for="Operation" class="form-label">Operation</label>
+                            <select asp-for="Operation" class="form-select" aria-describedby="operation-error">
+                                <option value="+">+</option>
+                                <option value="-">-</option>
+                                <option value="*">*</option>
+                                <option value="/">/</option>
+                            </select>
+                            <span asp-validation-for="Operation" id="operation-error" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-sm-5">
+                            <label asp-for="Zahl2" class="form-label">Zahl 2</label>
+                            <input asp-for="Zahl2" type="number" step="1" min="-2147483648" max="2147483647" class="form-control" required aria-describedby="zahl2-error" />
+                            <span asp-validation-for="Zahl2" id="zahl2-error" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-4">Berechnen</button>
+                </form>
 
-        <p>
-            <label for="zahl2">Zahl 2:</label>
-            <input asp-for="Zahl2" id="zahl2" name="zahl2" required minlength="1" maxlength="8" size="10">
-        </p>
-
-
-        <input type="submit" value="Berechnen">
-
-    </form>
-
-    <br/>
-    <br/>
-    
-   
-
-    <h2>
-        @Model.Result
-    </h2>
-
+                <div aria-live="polite" aria-atomic="true">
+                    @if (!String.IsNullOrEmpty(Model.Result))
+                    {
+                        <section class="alert alert-success mt-4 mb-0" aria-labelledby="result-heading">
+                            <h2 id="result-heading" class="h5">Ergebnis</h2>
+                            <p class="mb-0">@Model.Result</p>
+                        </section>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

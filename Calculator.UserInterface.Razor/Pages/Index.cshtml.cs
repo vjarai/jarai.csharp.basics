@@ -1,5 +1,7 @@
-﻿using Jarai.CSharp.Calculator.Logic.Model;
+﻿using System.ComponentModel.DataAnnotations;
+using Jarai.CSharp.Calculator.Logic.Model;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Jarai.CSharp.Calculator.UserInterface.RazorPage.Pages
@@ -15,11 +17,14 @@ namespace Jarai.CSharp.Calculator.UserInterface.RazorPage.Pages
             _calculationService = calculationService;
         }
 
-        [BindProperty] public int Zahl1 { get; set; } = 100;
+        [BindProperty, BindRequired, Required(ErrorMessage = "Bitte geben Sie die erste ganze Zahl ein.")]
+        public int? Zahl1 { get; set; } = 100;
 
-        [BindProperty] public int Zahl2 { get; set; } = 200;
+        [BindProperty, BindRequired, Required(ErrorMessage = "Bitte geben Sie die zweite ganze Zahl ein.")]
+        public int? Zahl2 { get; set; } = 200;
 
-        [BindProperty] public string Operation { get; set; } = "+";
+        [BindProperty, BindRequired, Required(ErrorMessage = "Bitte wählen Sie eine Operation.")]
+        public string? Operation { get; set; } = "+";
 
         public string Result { get; set; } = String.Empty;
 
@@ -27,31 +32,33 @@ namespace Jarai.CSharp.Calculator.UserInterface.RazorPage.Pages
         {
         }
 
-
         public void OnPost()
         {
-            double ergebnis = 0;
-
-            switch (Operation)
+            if (Operation is not ("+" or "-" or "*" or "/"))
             {
-                case "+":
-                    ergebnis = _calculationService.Add(Zahl1, Zahl2);
-                    break;
-
-                case "-":
-                    ergebnis = _calculationService.Subtract(Zahl1, Zahl2);
-                    break;
-
-                case "*":
-                    ergebnis = _calculationService.Multiply(Zahl1, Zahl2);
-                    break;
-
-                case "/":
-                    ergebnis = _calculationService.Divide(Zahl1, Zahl2);
-                    break;
+                ModelState.AddModelError(nameof(Operation), "Bitte wählen Sie eine gültige Operation.");
             }
 
-            Result = $"{Zahl1}{Operation}{Zahl2}={ergebnis}";
+            if (Operation == "/" && Zahl2 == 0)
+            {
+                ModelState.AddModelError(nameof(Zahl2), "Division durch 0 ist nicht möglich.");
+            }
+
+            if (!ModelState.IsValid || !Zahl1.HasValue || !Zahl2.HasValue)
+            {
+                return;
+            }
+
+            double ergebnis = Operation switch
+            {
+                "+" => _calculationService.Add(Zahl1.Value, Zahl2.Value),
+                "-" => _calculationService.Subtract(Zahl1.Value, Zahl2.Value),
+                "*" => _calculationService.Multiply(Zahl1.Value, Zahl2.Value),
+                "/" => _calculationService.Divide(Zahl1.Value, Zahl2.Value),
+                _ => throw new InvalidOperationException("Ungültige Operation nach der Validierung.")
+            };
+
+            Result = $"{Zahl1} {Operation} {Zahl2} = {ergebnis}";
         }
     }
 }
